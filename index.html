@@ -1,316 +1,940 @@
-export default function OffloadHubHomepage() {
-  const services = [
-    {
-      title: "Property Accounting",
-      desc: "Day-to-day accounting support for real estate operators, PMCs, and investment teams.",
-      points: ["AR/AP support", "Bank reconciliations", "Month-end close support"],
-    },
-    {
-      title: "Asset Management Support",
-      desc: "Execution support for reporting, tracking, and portfolio-level analysis.",
-      points: ["Rent roll review", "Variance reporting", "Investor reporting prep"],
-    },
-    {
-      title: "Lease & CAM Support",
-      desc: "Structured lease administration and reconciliation support to reduce internal workload.",
-      points: ["Lease abstraction", "CAM reconciliations", "Tenant reporting support"],
-    },
-    {
-      title: "Construction Accounting",
-      desc: "Support for job-cost tracking, project reporting, and construction-related financial workflows.",
-      points: ["Job costing support", "Budget vs. actual tracking", "Draw support and reporting"],
-    },
-    {
-      title: "AI & Automation Support",
-      desc: "Practical automation support to reduce repetitive manual work and improve operational efficiency.",
-      points: ["Workflow mapping", "Process automation support", "Reporting efficiency improvements"],
-    },
-    {
-      title: "Marketing, HR & Backend Support",
-      desc: "Flexible support across admin, talent coordination, outreach, and other backend business functions.",
-      points: ["Recruitment coordination", "Marketing support", "Administrative backend execution"],
-    },
-  ];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offload Hub | Offload Your Operations</title>
+  <meta
+    name="description"
+    content="Offload Hub is a premium backend execution partner helping firms scale through accounting, reporting, operations, automation, admin, and strategic support."
+  />
+  <style>
+    :root {
+      --navy: #031c59;
+      --navy-2: #08266f;
+      --cream: #f7f3ec;
+      --cream-2: #efe6d8;
+      --white: #ffffff;
+      --gold: #d4b179;
+      --gold-2: #c89f61;
+      --text: #132441;
+      --muted: #5a6780;
+      --line: rgba(3, 28, 89, 0.09);
+      --shadow: 0 18px 50px rgba(3, 28, 89, 0.08);
+      --shadow-strong: 0 24px 70px rgba(3, 28, 89, 0.16);
+      --radius: 24px;
+      --radius-lg: 34px;
+      --max: 1180px;
+    }
 
-  const industries = [
-    "Real Estate Operators",
-    "Property Management Companies",
-    "Asset Management Teams",
-    "Development & Investment Firms",
-    "Construction & Restoration Firms",
-    "Bookkeeping & CPA Firms",
-    "Growing SMBs Needing Backend Support",
-  ];
+    * {
+      box-sizing: border-box;
+    }
 
-  const steps = [
-    {
-      n: "01",
-      title: "Discovery",
-      desc: "We understand your current workflow, bottlenecks, systems, and reporting needs.",
-    },
-    {
-      n: "02",
-      title: "Team Setup",
-      desc: "We source and align support based on your process, tools, and operating standards.",
-    },
-    {
-      n: "03",
-      title: "Structured Execution",
-      desc: "Work is delivered through documented workflows, communication cadence, and quality checks.",
-    },
-    {
-      n: "04",
-      title: "Scale With Control",
-      desc: "Expand support as your portfolio or workload grows while keeping oversight in-house.",
-    },
-  ];
+    html {
+      scroll-behavior: smooth;
+    }
 
-  return (
-    <div className="min-h-screen bg-[#F8F6F1] text-[#0D0D0D]">
-      <header className="sticky top-0 z-50 border-b border-[#E5E0D5] bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0A2356] shadow-sm overflow-hidden">
-              <img
-                src="/logo.png"
-                alt="Offload Hub logo"
-                className="h-9 w-9 object-contain"
-              />
-            </div>
-            <div>
-              <div className="text-xl font-semibold tracking-tight">Offload Hub</div>
-              <div className="text-sm text-[#6B7280]">Offload Your Operations</div>
-            </div>
-          </div>
-          <nav className="hidden gap-8 text-sm md:flex">
-            <a href="#services" className="hover:text-[#0A2356]">Services</a>
-            <a href="#industries" className="hover:text-[#0A2356]">Who We Serve</a>
-            <a href="#process" className="hover:text-[#0A2356]">How It Works</a>
-            <a href="#contact" className="hover:text-[#0A2356]">Contact</a>
-          </nav>
-          <a
-            href="#contact"
-            className="rounded-2xl bg-[#0A2356] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-90"
-          >
-            Book a Call
-          </a>
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #fcfaf6 0%, #f4eee4 100%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(252, 250, 246, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(3, 28, 89, 0.05);
+    }
+
+    .nav {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 16px 36px rgba(3, 28, 89, 0.18);
+      flex-shrink: 0;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 1.1rem;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+
+    .brand-copy span {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: #31405c;
+      font-size: 0.96rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+    }
+
+    .nav-cta,
+    .btn-primary,
+    .btn-secondary,
+    .contact-button,
+    .mini-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .nav-cta:hover,
+    .btn-primary:hover,
+    .btn-secondary:hover,
+    .contact-button:hover,
+    .mini-button:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-cta,
+    .btn-primary,
+    .contact-button {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 16px 32px rgba(3, 28, 89, 0.16);
+    }
+
+    .nav-cta {
+      min-height: 48px;
+      padding: 0 18px;
+      font-size: 0.94rem;
+    }
+
+    .btn-primary,
+    .contact-button {
+      min-height: 56px;
+      padding: 0 22px;
+      font-size: 0.98rem;
+    }
+
+    .btn-secondary,
+    .mini-button {
+      background: rgba(255,255,255,0.76);
+      color: var(--navy);
+      border: 1px solid rgba(3, 28, 89, 0.10);
+      box-shadow: 0 10px 24px rgba(3, 28, 89, 0.05);
+    }
+
+    .btn-secondary {
+      min-height: 56px;
+      padding: 0 22px;
+    }
+
+    .mini-button {
+      min-height: 48px;
+      padding: 0 18px;
+      font-size: 0.92rem;
+    }
+
+    .hero {
+      padding: 72px 0 50px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(3, 28, 89, 0.08);
+      color: var(--navy);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(3, 28, 89, 0.05);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 5px rgba(212, 177, 121, 0.16);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 5vw, 5.3rem);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+      color: var(--navy);
+    }
+
+    h1 .accent {
+      color: var(--gold-2);
+    }
+
+    .hero-copy p {
+      margin: 22px 0 0;
+      max-width: 700px;
+      font-size: 1.1rem;
+      line-height: 1.85;
+      color: #475570;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+      max-width: 600px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(3, 28, 89, 0.08);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 28px rgba(3, 28, 89, 0.05);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.8rem;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .hero-panel {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      color: var(--white);
+      background:
+        radial-gradient(circle at top right, rgba(212,177,121,0.18), transparent 34%),
+        linear-gradient(180deg, #08266f 0%, #031c59 100%);
+      box-shadow: var(--shadow-strong);
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -90px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .panel-label {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-panel h3 {
+      margin: 0;
+      font-size: 1.9rem;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .stack-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .stack-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      line-height: 1.5;
+    }
+
+    .stack-bullet {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(212,177,121,0.16);
+      flex-shrink: 0;
+    }
+
+    .hero-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .sub-card {
+      min-height: 132px;
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .sub-card.dark {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sub-card.light {
+      background: rgba(255,255,255,0.94);
+      color: var(--navy);
+    }
+
+    .sub-card strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+    }
+
+    .sub-card p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 30px;
+    }
+
+    .kicker {
+      margin-bottom: 10px;
+      color: var(--gold-2);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      font-weight: 800;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.03;
+      letter-spacing: -0.05em;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      margin: 16px 0 0;
+      color: #4e5c76;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(3, 28, 89, 0.08);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 14px 32px rgba(3, 28, 89, 0.05);
+      min-height: 215px;
+    }
+
+    .service-card h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 1.2rem;
+      letter-spacing: -0.03em;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.76;
+      font-size: 0.97rem;
+    }
+
+    .feature-band {
+      background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.88));
+      border-top: 1px solid rgba(3, 28, 89, 0.05);
+      border-bottom: 1px solid rgba(3, 28, 89, 0.05);
+    }
+
+    .band-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .chip {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(3, 28, 89, 0.08);
+      border-radius: 18px;
+      padding: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      box-shadow: 0 12px 28px rgba(3, 28, 89, 0.05);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .proof-card {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(3, 28, 89, 0.08);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(3, 28, 89, 0.05);
+      min-height: 190px;
+    }
+
+    .proof-card .num {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--gold-2);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .proof-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+
+    .proof-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.74;
+      font-size: 0.95rem;
+    }
+
+    .premium-panel {
+      background: linear-gradient(180deg, #08266f 0%, #031c59 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-strong);
+    }
+
+    .premium-panel .section-head {
+      margin-bottom: 0;
+    }
+
+    .premium-panel .kicker {
+      color: #dfbd89;
+    }
+
+    .premium-panel .section-head h2 {
+      color: var(--white);
+    }
+
+    .premium-panel .section-head p {
+      color: rgba(255,255,255,0.8);
+    }
+
+    .premium-list {
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .premium-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      line-height: 1.55;
+    }
+
+    .premium-list li::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(212,177,121,0.16);
+      flex-shrink: 0;
+    }
+
+    .contact-wrap {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(3, 28, 89, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .contact-meta {
+      display: grid;
+      gap: 10px;
+      margin-top: 22px;
+      color: #485873;
+      line-height: 1.7;
+    }
+
+    .contact-meta strong {
+      color: var(--navy);
+    }
+
+    .contact-note {
+      margin-top: 18px;
+      color: #5f6c84;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      width: 100%;
+      min-height: 54px;
+      padding: 0 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(3, 28, 89, 0.08);
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: rgba(200, 159, 97, 0.9);
+      box-shadow: 0 0 0 4px rgba(212, 177, 121, 0.16);
+    }
+
+    textarea.field {
+      min-height: 140px;
+      padding: 14px 16px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 26px 0 40px;
+      color: #60708a;
+      font-size: 0.93rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      border-top: 1px solid rgba(3, 28, 89, 0.08);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .band-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .proof-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .container {
+        width: min(var(--max), calc(100% - 24px));
+      }
+      .nav {
+        min-height: auto;
+        padding: 16px 0;
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 4px;
+      }
+      .hero {
+        padding-top: 36px;
+      }
+      .hero-stats,
+      .hero-subgrid,
+      .service-grid,
+      .chip-grid,
+      .proof-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-panel,
+      .premium-panel,
+      .contact-wrap {
+        padding: 24px;
+      }
+      .brand-copy span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Offload Hub Home">
+        <div class="brand-mark">
+          <svg width="35" height="35" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="9" y="11" width="46" height="34" rx="5.5" stroke="#F4EFE6" stroke-width="4.5"/>
+            <path d="M21 22.5H46" stroke="#F4EFE6" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M21 31.5H46" stroke="#F4EFE6" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M21 40.5H46" stroke="#F4EFE6" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M29 18V43" stroke="#F4EFE6" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M40 18V43" stroke="#F4EFE6" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="31.5" y="26.5" width="10.5" height="7" rx="1.2" fill="#D4B179"/>
+            <path d="M47.8 28.4L55 35.2L49.8 35.5L52.5 40.2L48.9 42.1L46.2 37.5L43.5 42.4V29.2L47.8 28.4Z" fill="#D4B179"/>
+            <path d="M27 49H37" stroke="#F4EFE6" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M32 45V49" stroke="#F4EFE6" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
         </div>
-      </header>
+        <div class="brand-copy">
+          <strong>Offload Hub</strong>
+          <span>Offload Your Operations</span>
+        </div>
+      </a>
 
-      <main>
-        <section className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(201,168,76,0.12),_transparent_35%),radial-gradient(circle_at_left,_rgba(10,35,86,0.08),_transparent_30%)]" />
-          <div className="relative mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-2 lg:items-center lg:py-28">
-            <div>
-              <div className="mb-4 inline-flex rounded-full border border-[#E5E0D5] bg-white px-4 py-2 text-sm text-[#374151] shadow-sm">
-                U.S.-aligned back-office support for real estate and finance teams
-              </div>
-              <h1 className="max-w-2xl text-5xl font-semibold leading-tight tracking-tight md:text-6xl">
-                Build reliable backend capacity without building internal overhead.
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-[#374151]">
-                Offload Hub helps operators, property management companies, and investment teams streamline accounting,
-                reporting, and operational workflows through structured offshore support.
-              </p>
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <a
-                  href="#contact"
-                  className="rounded-2xl bg-[#0A2356] px-6 py-3 text-center font-medium text-white shadow-md transition hover:opacity-90"
-                >
-                  Schedule a Consultation
-                </a>
-                <a
-                  href="#services"
-                  className="rounded-2xl border border-[#C9A84C] bg-[#FDF6E3] px-6 py-3 text-center font-medium text-[#0D0D0D] transition hover:bg-[#f7eed4]"
-                >
-                  Explore Services
-                </a>
-              </div>
-              <div className="mt-10 grid max-w-lg grid-cols-3 gap-4 text-sm">
-                <div className="rounded-2xl border border-[#E5E0D5] bg-white p-4 shadow-sm">
-                  <div className="text-2xl font-semibold text-[#0A2356]">50%</div>
-                  <div className="mt-1 text-[#6B7280]">Potential cost savings</div>
-                </div>
-                <div className="rounded-2xl border border-[#E5E0D5] bg-white p-4 shadow-sm">
-                  <div className="text-2xl font-semibold text-[#0A2356]">U.S.</div>
-                  <div className="mt-1 text-[#6B7280]">Aligned communication</div>
-                </div>
-                <div className="rounded-2xl border border-[#E5E0D5] bg-white p-4 shadow-sm">
-                  <div className="text-2xl font-semibold text-[#0A2356]">SOP</div>
-                  <div className="mt-1 text-[#6B7280]">Structured execution</div>
-                </div>
-              </div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#who">Who We Serve</a>
+        <a href="#how">How It Works</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="nav-cta" href="#contact">Book a Call</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Premium backend execution for scaling teams</div>
+          <h1>Offload your operations. <span class="accent">Scale without limits.</span></h1>
+          <p>
+            Offload Hub acts as a premium backend execution partner for growing firms. We place dedicated professionals who work inside your systems, follow your processes, and help you expand capacity without losing control.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#contact">Schedule a Consultation</a>
+            <a class="btn-secondary" href="#services">Explore Services</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>50–60%</strong>
+              <span>More cost-efficient operating model</span>
             </div>
-
-            <div className="grid gap-5">
-              <div className="rounded-[28px] border border-[#E5E0D5] bg-white p-6 shadow-xl">
-                <div className="mb-4 flex items-center justify-between">
-                  <div>
-                    <div className="text-sm font-medium text-[#6B7280]">What clients usually want</div>
-                    <div className="text-xl font-semibold">More execution capacity, fewer internal bottlenecks</div>
-                  </div>
-                  <div className="rounded-2xl bg-[#FDF6E3] px-3 py-2 text-sm font-medium text-[#0A2356]">Offload Hub</div>
-                </div>
-                <div className="space-y-3">
-                  {[
-                    "Timely monthly close support",
-                    "Clear reporting workflows",
-                    "Reliable AR/AP execution",
-                    "Lease and CAM admin support",
-                    "Scalable back-office capacity",
-                  ].map((item) => (
-                    <div key={item} className="flex items-center gap-3 rounded-2xl bg-[#F8F6F1] px-4 py-3">
-                      <div className="h-2.5 w-2.5 rounded-full bg-[#C9A84C]" />
-                      <span className="text-[#374151]">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="grid gap-5 md:grid-cols-2">
-                <div className="rounded-[24px] border border-[#E5E0D5] bg-[#0A2356] p-6 text-white shadow-lg">
-                  <div className="text-sm text-white/70">Model</div>
-                  <div className="mt-2 text-2xl font-semibold">Dedicated support, not generic outsourcing</div>
-                </div>
-                <div className="rounded-[24px] border border-[#E5E0D5] bg-white p-6 shadow-lg">
-                  <div className="text-sm text-[#6B7280]">Approach</div>
-                  <div className="mt-2 text-2xl font-semibold">Built around your systems, cadence, and standards</div>
-                </div>
-              </div>
+            <div class="stat">
+              <strong>Full</strong>
+              <span>Control over hiring, workflow, and execution</span>
+            </div>
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>Flexible support coverage when needed</span>
             </div>
           </div>
-        </section>
+        </div>
 
-        <section id="services" className="mx-auto max-w-7xl px-6 py-20">
-          <div className="max-w-3xl">
-            <div className="text-sm font-medium uppercase tracking-[0.18em] text-[#C9A84C]">Services</div>
-            <h2 className="mt-3 text-4xl font-semibold tracking-tight">Practical support across the work that slows teams down.</h2>
-            <p className="mt-4 text-lg text-[#374151]">
-              We focus on repeatable, execution-heavy work across accounting, operations, AI automation, construction support,
-              HR coordination, marketing support, and other backend business functions that create internal drag as teams grow.
+        <div class="hero-panel">
+          <div class="panel-label">Why growing teams use Offload Hub</div>
+          <h3>More execution capacity. Less operational drag.</h3>
+
+          <div class="stack-list">
+            <div class="stack-item"><span class="stack-bullet"></span>Dedicated professionals aligned to your systems and workflow</div>
+            <div class="stack-item"><span class="stack-bullet"></span>Structured support across accounting, operations, reporting, and admin</div>
+            <div class="stack-item"><span class="stack-bullet"></span>Flexible capacity without increasing internal complexity</div>
+            <div class="stack-item"><span class="stack-bullet"></span>A reliable execution layer behind growth, clients, and deals</div>
+          </div>
+
+          <div class="hero-subgrid">
+            <div class="sub-card dark">
+              <strong>Model</strong>
+              <p>An extension of your team, not generic outsourcing.</p>
+            </div>
+            <div class="sub-card light">
+              <strong>Control</strong>
+              <p>You decide hiring. You direct priorities. Your standards lead the work.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Services</div>
+          <h2>High-value execution support across the work that slows firms down.</h2>
+          <p>
+            From finance and reporting to operations, admin, automation, and strategic support, Offload Hub helps teams stay focused on the work that drives outcomes.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <h3>Accounting & Reporting</h3>
+            <p>Bookkeeping, management reporting, reconciliations, month-end execution, AP/AR support, and financial workflow support.</p>
+          </article>
+          <article class="service-card">
+            <h3>Property Accounting</h3>
+            <p>Property-level support including lease administration, CAM workflows, rent rolls, reporting, and operational finance coordination.</p>
+          </article>
+          <article class="service-card">
+            <h3>Asset Management Support</h3>
+            <p>Underwriting support, valuation support, T-12 review, data analysis, reporting coordination, and investment support workflows.</p>
+          </article>
+          <article class="service-card">
+            <h3>Operations & Admin</h3>
+            <p>Executive assistance, CRM support, workflow coordination, research, scheduling, and everyday business support that keeps things moving.</p>
+          </article>
+          <article class="service-card">
+            <h3>Marketing & Creative</h3>
+            <p>Presentations, social media execution, design support, website updates, content coordination, and day-to-day brand operations.</p>
+          </article>
+          <article class="service-card">
+            <h3>Automation & Tech</h3>
+            <p>Business process automation, system support, website maintenance, internal tools support, and execution-focused technical assistance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section feature-band" id="who">
+      <div class="container band-grid">
+        <div class="section-head" style="margin-bottom:0;">
+          <div class="kicker">Who we serve</div>
+          <h2>Built for teams that are growing faster than their internal bandwidth.</h2>
+          <p>
+            We support firms that need clean execution behind the scenes so leadership can stay focused on clients, delivery, investments, and growth.
+          </p>
+        </div>
+        <div>
+          <div class="chip-grid">
+            <div class="chip">Real Estate Firms</div>
+            <div class="chip">Investment Teams</div>
+            <div class="chip">Accounting Firms</div>
+            <div class="chip">Growing SMBs</div>
+            <div class="chip">Founders & Operators</div>
+            <div class="chip">Professional Services</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">How it works</div>
+          <h2>A premium process built around your systems, your workflow, and your standards.</h2>
+          <p>
+            Offload Hub is designed to feel integrated, controlled, and practical from day one.
+          </p>
+        </div>
+
+        <div class="proof-grid">
+          <article class="proof-card">
+            <span class="num">01</span>
+            <h3>Discovery</h3>
+            <p>We understand your workflow, reporting needs, bottlenecks, and where backend execution is taking time away from core priorities.</p>
+          </article>
+          <article class="proof-card">
+            <span class="num">02</span>
+            <h3>Talent Alignment</h3>
+            <p>We identify professionals based on your needs, while keeping the final hiring decision completely with you.</p>
+          </article>
+          <article class="proof-card">
+            <span class="num">03</span>
+            <h3>System Integration</h3>
+            <p>The team works inside your systems, follows your communication rhythm, and operates based on your process and oversight.</p>
+          </article>
+          <article class="proof-card">
+            <span class="num">04</span>
+            <h3>Scale Clearly</h3>
+            <p>As your needs grow, support expands with structure and consistency, without adding operational chaos internally.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container premium-panel">
+        <div class="section-head">
+          <div class="kicker">Why Offload Hub</div>
+          <h2>Control, structure, and scalability — without compromising quality.</h2>
+          <p>
+            We are not just another outsourcing option. Offload Hub is built to operate as a trusted execution layer inside growing firms.
+          </p>
+        </div>
+
+        <ul class="premium-list">
+          <li>Dedicated professionals working as an extension of your internal team</li>
+          <li>You retain full control over hiring, systems access, priorities, and workflow</li>
+          <li>Support across accounting, operations, reporting, admin, creative, and automation</li>
+          <li>Flexible execution model aligned to your standards and growth needs</li>
+          <li>Premium structure that improves efficiency while protecting visibility and control</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-wrap">
+        <div class="contact-grid">
+          <div>
+            <div class="section-head" style="margin-bottom:0;">
+              <div class="kicker">Contact</div>
+              <h2>Build your execution layer with Offload Hub.</h2>
+              <p>
+                If you are exploring a more structured way to handle backend work across accounting, reporting, operations, admin, automation, or business support, let’s talk.
+              </p>
+            </div>
+
+            <div class="contact-meta">
+              <div><strong>Email:</strong> info@offloadhub.com</div>
+              <div><strong>Location:</strong> Roanoke, Texas</div>
+              <div><strong>Website:</strong> www.offloadhub.com</div>
+              <div><strong>Support Areas:</strong> Accounting, Reporting, Property Accounting, Asset Management Support, Marketing, Automation, HR, Admin, Operations</div>
+            </div>
+
+            <p class="contact-note">
+              Prefer a direct conversation? Send us a note and we’ll map where Offload Hub can fit into your workflow.
             </p>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {services.map((service) => (
-              <div key={service.title} className="rounded-[28px] border border-[#E5E0D5] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <h3 className="text-xl font-semibold">{service.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#6B7280]">{service.desc}</p>
-                <ul className="mt-5 space-y-3 text-sm text-[#374151]">
-                  {service.points.map((point) => (
-                    <li key={point} className="flex gap-3">
-                      <span className="mt-1.5 h-2 w-2 rounded-full bg-[#0A2356]" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
 
-        <section id="industries" className="border-y border-[#E5E0D5] bg-white">
-          <div className="mx-auto max-w-7xl px-6 py-20">
-            <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-              <div>
-                <div className="text-sm font-medium uppercase tracking-[0.18em] text-[#C9A84C]">Who we serve</div>
-                <h2 className="mt-3 text-4xl font-semibold tracking-tight">Designed for teams that need execution support without losing control.</h2>
-                <p className="mt-5 max-w-2xl text-lg text-[#374151]">
-                  Offload Hub fits best where finance, reporting, and operations are critical but internal bandwidth is limited.
-                </p>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {industries.map((industry) => (
-                  <div key={industry} className="rounded-2xl border border-[#E5E0D5] bg-[#F8F6F1] px-5 py-4 text-sm font-medium text-[#0D0D0D] shadow-sm">
-                    {industry}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="process" className="mx-auto max-w-7xl px-6 py-20">
-          <div className="max-w-2xl">
-            <div className="text-sm font-medium uppercase tracking-[0.18em] text-[#C9A84C]">How it works</div>
-            <h2 className="mt-3 text-4xl font-semibold tracking-tight">A clear process built for quality, accountability, and scale.</h2>
-          </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {steps.map((step) => (
-              <div key={step.n} className="rounded-[28px] border border-[#E5E0D5] bg-white p-6 shadow-sm">
-                <div className="text-sm font-medium text-[#C9A84C]">{step.n}</div>
-                <h3 className="mt-3 text-xl font-semibold">{step.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#6B7280]">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="bg-[#0A2356] text-white">
-          <div className="mx-auto max-w-7xl px-6 py-20">
-            <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-              <div>
-                <div className="text-sm font-medium uppercase tracking-[0.18em] text-[#E8C96B]">Why Offload Hub</div>
-                <h2 className="mt-3 text-4xl font-semibold tracking-tight">Not just lower cost. Better structure, better consistency, better operating leverage.</h2>
-                <p className="mt-5 max-w-3xl text-lg leading-8 text-white/80">
-                  Our model is built around disciplined execution, aligned communication, and support teams that work as an extension of your operation across finance, reporting, admin, automation, HR, and broader backend functions.
-                </p>
-              </div>
-              <div className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-sm">
-                <div className="space-y-4 text-sm text-white/85">
-                  {[
-                    "Dedicated support aligned to your workflow",
-                    "Flexible scaling without full in-house headcount",
-                    "Structured SOPs and quality checks",
-                    "Real estate, finance, construction, HR, and operational support",
-                    "AI and automation support for repetitive backend tasks",
-                  ].map((item) => (
-                    <div key={item} className="flex gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
-                      <span className="mt-1.5 h-2 w-2 rounded-full bg-[#E8C96B]" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="mx-auto max-w-7xl px-6 py-20">
-          <div className="rounded-[32px] border border-[#E5E0D5] bg-white p-8 shadow-xl md:p-12">
-            <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-start">
-              <div>
-                <div className="text-sm font-medium uppercase tracking-[0.18em] text-[#C9A84C]">Contact</div>
-                <h2 className="mt-3 text-4xl font-semibold tracking-tight">Let’s talk about where your team needs support.</h2>
-                <p className="mt-5 max-w-2xl text-lg text-[#374151]">
-                  Whether you need help with month-end execution, reporting capacity, lease admin workflows, or broader operational support, we can map where Offload Hub fits.
-                </p>
-                <div className="mt-8 space-y-3 text-sm text-[#374151]">
-                  <div><span className="font-medium text-[#0D0D0D]">Email:</span> jash@offloadhub.com</div>
-                  <div><span className="font-medium text-[#0D0D0D]">Location:</span> Roanoke, Texas</div>
-                  <div><span className="font-medium text-[#0D0D0D]">Website:</span> offloadhub.com</div>
-                  <div><span className="font-medium text-[#0D0D0D]">Support Areas:</span> Accounting, Reporting, AI Automation, Construction, HR, Marketing, and Backend Operations</div>
-                </div>
-              </div>
-
-              <form className="grid gap-4">
-                <input className="rounded-2xl border border-[#E5E0D5] bg-[#F8F6F1] px-4 py-3 outline-none ring-0 transition focus:border-[#C9A84C]" placeholder="Your name" />
-                <input className="rounded-2xl border border-[#E5E0D5] bg-[#F8F6F1] px-4 py-3 outline-none ring-0 transition focus:border-[#C9A84C]" placeholder="Company" />
-                <input className="rounded-2xl border border-[#E5E0D5] bg-[#F8F6F1] px-4 py-3 outline-none ring-0 transition focus:border-[#C9A84C]" placeholder="Email" />
-                <textarea className="min-h-[140px] rounded-2xl border border-[#E5E0D5] bg-[#F8F6F1] px-4 py-3 outline-none ring-0 transition focus:border-[#C9A84C]" placeholder="Tell us what kind of support you’re exploring" />
-                <button className="rounded-2xl bg-[#0A2356] px-6 py-3 font-medium text-white shadow-md transition hover:opacity-90">
-                  Request a Conversation
-                </button>
-              </form>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="border-t border-[#E5E0D5] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-8 text-sm text-[#6B7280] md:flex-row md:items-center md:justify-between">
-          <div>© 2026 Offload Hub. All rights reserved.</div>
-          <div>Offload Your Operations</div>
+          <form class="form-grid">
+            <input class="field" type="text" placeholder="Your name" />
+            <input class="field" type="text" placeholder="Company" />
+            <input class="field" type="email" placeholder="Email" />
+            <textarea class="field" placeholder="Tell us what kind of support you’re exploring"></textarea>
+            <a class="contact-button" href="mailto:info@offloadhub.com">Request a Conversation</a>
+          </form>
         </div>
-      </footer>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Offload Hub. All rights reserved.</div>
+      <div>Offload Your Operations</div>
     </div>
-  );
-}
+  </footer>
+</body>
+</html>
